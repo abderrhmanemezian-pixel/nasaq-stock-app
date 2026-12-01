@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,3 +18,9 @@ jobs:
       - run: cp app/build/outputs/apk/debug/app-debug.apk NasaqStock.apk
       - uses: actions/upload-artifact@v4
         with: { name: NasaqStock-apk, path: NasaqStock.apk }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: NasaqStock v${{ github.run_number }}
+          files: NasaqStock.apk
+          make_latest: true
